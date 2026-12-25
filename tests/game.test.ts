@@ -2,6 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   DEFAULT_CONFIG,
+  createBricks,
   createInitialState,
   movePaddle,
   startGame,
@@ -49,5 +50,21 @@ describe('PrismBreak engine', () => {
 
     togglePause(state);
     assert.equal(state.status, 'gameover');
+  });
+
+  it('spawns armored 2-HP bricks starting at level 2 and bounces off paddle', () => {
+    const lvl2Bricks = createBricks(2, DEFAULT_CONFIG);
+    assert.ok(lvl2Bricks.some((b) => b.hp === 2));
+
+    const state = startGame(createInitialState());
+    state.combo = 3;
+    state.ball.x = state.paddle.x + state.paddle.width * 0.75;
+    state.ball.y = state.paddle.y - state.ball.radius + 1;
+    state.ball.vy = 200;
+
+    stepGame(state, 0.016, DEFAULT_CONFIG);
+    assert.ok(state.ball.vy < 0);
+    assert.ok(state.ball.vx > 0);
+    assert.equal(state.combo, 0);
   });
 });

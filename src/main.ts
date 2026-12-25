@@ -88,6 +88,14 @@ canvas.addEventListener('mousemove', (e) => {
   movePaddle(state, mx - state.paddle.width / 2, DEFAULT_CONFIG);
 });
 
+canvas.addEventListener('touchmove', (e) => {
+  e.preventDefault();
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const tx = (e.touches[0].clientX - rect.left) * scaleX;
+  movePaddle(state, tx - state.paddle.width / 2, DEFAULT_CONFIG);
+}, { passive: false });
+
 window.addEventListener('keydown', (e) => {
   keys.add(e.code);
   if (e.code === 'KeyP') {
