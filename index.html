@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PrismBreak — Neon Brick Breaker</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hud">
+        <div class="brand">
+          <span class="dot"></span>
+          <h1>PRISM BREAK</h1>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>SCORE</span><strong id="score">0</strong></div>
+          <div class="stat"><span>LEVEL</span><strong id="level">1</strong></div>
+          <div class="stat"><span>LIVES</span><strong id="lives">3</strong></div>
+          <div class="stat"><span>BEST</span><strong id="best">0</strong></div>
+        </div>
+      </header>
+
+      <section class="arena-wrap">
+        <canvas id="arena" width="760" height="520"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="card">
+            <h2 id="overlay-title">BREAK THE PRISM</h2>
+            <p id="overlay-desc">
+              Bounce the energy ball with your paddle using <strong>Mouse</strong> or
+              <strong>A / D / ← / →</strong>. Clear all prism bricks to advance levels.
+            </p>
+            <button id="start-btn" type="button">Start Game</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="controls">
+        <span>Move: Mouse / A, D / ←, →</span>
+        <span>Pause: P</span>
+        <span>Restart: R</span>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
